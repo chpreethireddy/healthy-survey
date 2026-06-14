@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Health Survey & Condition-Based Food Guide</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #f1f8e9;
+            --text-color: #333333;
+            --card-background: #ffffff;
+            --border-color: #cccccc;
+            --accent-color: #ff9800;
+            --danger-color: #d32f2f;
+            --medical-color: #0288d1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .survey-container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: var(--card-background);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 15px;
+        }
+
+        header h1 { color: var(--primary-color); font-size: 1.8rem; margin-bottom: 10px; }
+
+        .form-section { margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; }
+        select, input[type="number"] {
+            width: 100%; padding: 11px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; background-color: #fafafa;
+        }
+
+        .lang-box {
+            background: #e8f5e9; padding: 15px; border-radius: 8px; border: 1px solid #c8e6c9; margin-bottom: 20px;
+        }
+
+        button[type="submit"] {
+            display: block; width: 100%; background-color: var(--primary-color); color: white; border: none; padding: 14px; font-size: 1.1rem; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 20px;
+        }
+        button[type="submit"]:hover { background-color: #1b5e20; }
+
+        .tips-box {
+            display: none; margin-top: 25px; padding: 20px; background-color: #fffde7; border-left: 6px solid var(--accent-color); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .tips-box h4 { color: #e65100; margin-bottom: 15px; font-size: 1.3rem; border-bottom: 1px dashed #ffe082; padding-bottom: 5px;}
+        .time-row { margin-bottom: 12px; font-size: 1rem; }
+        .time-tag { font-weight: bold; color: var(--primary-color); display: inline-block; width: 110px; }
+
+        .junk-warning-box {
+            margin-top: 20px; padding: 15px; background-color: #ffebee; border-left: 6px solid var(--danger-color); border-radius: 6px;
+        }
+        .junk-warning-box h5 { color: var(--danger-color); font-size: 1.1rem; margin-bottom: 8px; }
+        .junk-warning-box ul { padding-left: 20px; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <div class="survey-container">
+        <header>
+            <h1>Community Health Survey</h1>
+            <p>Fill out the parameters below to view your personalized food menu and medical guidelines!</p>
+        </header>
+
+        <div class="lang-box">
+            <label for="languageSelect" style="color: var(--primary-color);">🌐 Choose Language / మీ భాషను ఎంచుకోండి / अपनी भाषा चुनें:</label>
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="hi">हिंदी (Hindi)</option>
+            </select>
+        </div>
+
+        <form id="nutritionSurvey" onsubmit="handleSubmit(event)">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="ageGroup">1. What is your age group?</label>
+                    <select id="ageGroup" required>
+                        <option value="" disabled selected>Select your age group</option>
+                        <option value="Under 18">Under 18</option>
+                        <option value="18-24">18 - 24</option>
+                        <option value="25-44">25 - 44</option>
+                        <option value="45-64">45 - 64</option>
+                        <option value="65+">65 or older</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="workHours">2. How many hours do you work daily?</label>
+                    <input type="number" id="workHours" min="0" max="24" placeholder="e.g., 8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eatFruits">3. Do you eat fruits daily?</label>
+                    <select id="eatFruits" required>
+                        <option value="" disabled selected>Select Yes or No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="healthIssue">4. Do you have any existing health issues?</label>
+                    <select id="healthIssue" required>
+                        <option value="None">None (Healthy Plan)</option>
+                        <option value="Sugar">Sugar / Diabetes</option>
+                        <option value="BP">High Blood Pressure (BP)</option>
+                        <option value="Thyroid">Thyroid</option>
+                        <option value="Gastric">Gastric / Acidity Issues</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Submit & View My Plan</button>
+        </form>
+
+        <div id="healthTipsBox" class="tips-box">
+            <h4 id="tipsTitle">Healthy Daily Food Items</h4>
+            <div id="tipsContent"></div>
+            <div id="junkFoodSection"></div>
+        </div>
+    </div>
+
+    <script>
+        // Paste your Google Web App URL between the quotes below:
+        const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzTh92jKtk4zT7t0zl1oQgQu8PxtzYP-KxIdJ408VDZVSrahza6Lf7IcUkoX3xaY8Vm/exec";
+
+        // HEALTH ISSUES PLAN DATABASE (Triggers if choice !== "None")
+        const healthConditionPlans = {
+            "Sugar": {
+                en: { b: "Oats porridge or Methi paratha (No sugar).", l: "Brown rice/Jowar roti, lots of green leafy vegetables, bitter gourd, whole dal.", s: "Roasted chana or chia seed water. Avoid sweet juices.", d: "1 Wheat chapati with cooked vegetable curry. Strictly no white potato." },
+                te: { b: "ఓట్స్ జావ లేదా మెంతుల చపాతీ (చక్కెర అస్సలు వద్దు).", l: "బ్రౌన్ రైస్ లేదా జొన్న రొట్టె, ఆకుకూరలు, కాకరకాయ కూర, పప్పు.", s: "వేయించిన శనగలు లేదా సబ్జా గింజల నీరు. తీపి జ్యూస్‌లు తాగవద్దు.", d: "1 గోధుమ చపాతీ మరియు వండిన వెజిటబుల్ కూర. బంగాళాదుంపలు తినవద్దు." },
+                hi: { b: "ओट्स दलिया या मेथी पराठा (बिना चीनी)।", l: "ब्राउन राइस या ज्वार की रोटी, हरी पत्तेदार सब्जियां, करेला, दाल।", s: "भुने हुए चने या चिया सीड्स का पानी। मीठे जूस से बचें।", d: "1 गेहूं की चपाती और पकी हुई सब्जी। आलू खाने से पूरी तरह बचें।" }
+            },
+            "BP": {
+                en: { b: "Unsalted oatmeal, skimmed milk, or ripe bananas.", l: "2 light rotis, ridge gourd or bottle gourd curry, unsalted curd. Low salt overall.", s: "Coconut water or a handful of unsalted walnuts and pumpkin seeds.", d: "Vegetable soup and boiled moong dal. Avoid pickles and papad completely." },
+                te: { b: "ఉప్పు లేని ఓట్స్ జావ, వెన్న తీసిన పాలు, లేదా అరటిపండ్లు.", l: "2 పల్చటి రొట్టెలు, బీరకాయ లేదా సొరకాయ కూర, ఉప్పు లేని పెరుగు. తక్కువ ఉప్పు వాడాలి.", s: "కొబ్బరి నీళ్లు లేదా ఉప్పు లేని వాల్‌నట్స్ మరియు గుమ్మడికాయ గింజలు.", d: "వెజిటబుల్ సూప్ మరియు ఉడికించిన పెసరపప్పు. పచ్చళ్ళు, అప్పడాలు అస్సలు ముట్టవద్దు." },
+                hi: { b: "बिना नमक का ओट्स, टोंड दूध, या पका हुआ केला।", l: "2 हल्की रोटी, तोरई या लौकी की सब्जी, बिना नमक का दही। नमक बहुत कम रखें।", s: "नारियल पानी या बिना नमक के अखरोट और कद्दू के बीज।", d: "सब्जियों का सूप और उबली हुई मूंग दाल। अचार और पापड़ से पूरी तरह दूर रहें।" }
+            },
+            "Thyroid": {
+                en: { b: "Boiled eggs, upma, or tracking Brazil nuts/Almonds.", l: "White/Brown rice, chicken curry or dal, curd. Avoid raw cabbage and cauliflower.", s: "A fresh apple or pear with warm lemon water.", d: "Vegetable khichdi or vegetable broth with grilled paneer." },
+                te: { b: "ఉడికించిన గుడ్లు, ఉప్మా, లేదా బాదం పప్పులు.", l: "అన్నం, చికెన్ కూర లేదా పప్పు, పెరుగు. పచ్చి క్యాబేజీ, క్యాలీఫ్లవర్ తినకూడదు.", s: "తాజా ఆపిల్ లేదా జామపండు మరియు గోరువెచ్చని నిమ్మకాయ నీరు.", d: "వెజిటబుల్ కిచిడీ లేదా పనీర్ ముక్కలతో చేసిన వెజిటబుల్ సూప్." },
+                hi: { b: "उबले अंडे, उपमा, या बादाम।", l: "चावल, चिकन करी या दाल, दही। कच्ची बंदगोभी और फूलगोभी खाने से बचें।", s: "ताजा सेब या नाशपाती और गुनगुना नींबू पानी।", d: "वेजिटेबल खिचड़ी या पनीर के साथ सब्जियों का सूप।" }
+            },
+            "Gastric": {
+                en: { b: "Soft idli, cold milk, or soft banana. No spicy chutneys.", l: "Soft white rice with thin yellow moong dal and boiled bottle gourd. No red chili.", s: "Cool coconut water or fresh aloe vera/mint juice.", d: "Mashed rice porridge or warm barley soup. Eat 2 hours before sleeping." },
+                te: { b: "మెత్తటి ఇడ్లీ, చల్లని పాలు, లేదా అరటిపండు. కారంగా ఉండే చట్నీలు వద్దు.", l: "మెత్తటి అన్నం, పల్చటి పెసరపప్పు మరియు ఉడికించిన సొరకాయ. కారం తగ్గించాలి.", s: "చల్లని కొబ్బరి నీళ్లు లేదా తాజా పుదీనా రసం.", d: "మెత్తటి అన్నం జావ లేదా బార్లీ సూప్. పడుకోవడానికి 2 గంటల ముందే తినాలి." },
+                hi: { b: "नरम इडली, ठंडा दूध, या केला। तीखी चटनी का प्रयोग न करें।", l: "नरम सफेद चावल, पतली मूंग दाल और उबली हुई लौकी। लाल मिर्च बिल्कुल बंद।", s: "ठंडा नारियल पानी या ताजा पुदीने का रस।", d: "नरम चावल का दलिया या जौ का सूप। सोने से 2 घंटे पहले भोजन करें।" }
+            }
+        };
+
+        // STANDARD AGE GROUPS FOOD DATABASE (Triggers only if choice === "None")
+        const healthyFoodDatabase = {
+            "Under 18": {
+                en: { b: "Milk, Ragi malt, Whole wheat bread, Boiled eggs, Bananas", l: "Rice, Dal, Spinach curry, Curd, Paneer cubes", s: "Roasted Chana, Apples, Guavas, Peanut chikki", d: "Soft wheat rotis, Mixed vegetable curry, Cucumber salad" },
+                te: { b: "పాలు, రాగి జావ, గోధుమ రొట్టె, ఉడికించిన గుడ్లు, అరటిపండ్లు", l: "అన్నం, పప్పు, తోటకూర పప్పు, పెరుగు, పనీర్ ముక్కలు", s: "వేయించిన శనగలు, ఆపిల్ పండ్లు, జామపండ్లు, పల్లీ పట్టీ", d: "మెత్తటి గోధుమ చపాతీలు, వెజిటబుల్ కూర, కీరదోసకాయ ముక్కలు" },
+                hi: { b: "दूध, रागी माल्ट, गेहूं की रोटी, उबले अंडे, केला", l: "चावल, दाल, पालक की सब्जी, दही, पनीर", s: "भुने हुए चने, सेब, अमरूद, मूंगफली की चिक्की", d: "नरम गेहूं की रोटी, मिक्स वेज सब्जी, खीरे का सलाद" }
+            },
+            "18-24": {
+                en: { b: "Oatmeal, Vegetable upma, Sprouts, Soaked almonds", l: "Rice/Rotis, Fish/Chicken curry or Soya chunks, Dal", s: "Green tea, Low-fat buttermilk, Roasted makhana, Oranges", d: "Wheat chapati, Moong dal khichdi, Boiled green vegetables" },
+                te: { b: "ఓట్స్, వెజిటబుల్ ఉప్మా, మొలకెత్తిన గింజలు, నానబెట్టిన బాదం పప్పులు", l: "అన్నం/రొట్టెలు, చేపలు/చికెన్ లేదా సోయా కూర, పప్పు", s: "గ్రీన్ టీ, పల్చటి మజ్జిగ, వేయించిన తామర గింజలు (మఖానా), నారింజ", d: "చపాతీ, పెసరపప్పు కిచిడీ, ఉడికించిన పచ్చని ఆకుకూరలు" },
+                hi: { b: "ओट्स, वेज उपमा, अंकुरित अनाज, भीगे हुए बादाम", l: "चावल/रोटी, मछली/चिकन या सोया बड़ी, दाल", s: "ग्रीन टी, छाछ, भुने हुए मखाने, संतरा", d: "गेहूं की चपाती, मूंग दाल की खिचड़ी, उबली हुई हरी सब्जियां" }
+            },
+            "25-44": {
+                en: { b: "Moong dal chilla, Idli with mint chutney, Whole grain porridge", l: "Limited rice, Multi-grain rotis, Green vegetables, Bitter gourd, Thick curd", s: "Walnuts, Flaxseeds, Coconut water, Papaya slices", d: "Clear vegetable soup, 1 light chapati, Grilled paneer salad" },
+                te: { b: "పెసరట్టు, పుదీనా చట్నీతో ఇడ్లీ, మల్టీగ్రెయిన్ జావ", l: "కొద్దిగా అన్నం, జొన్న/గోధుమ రొట్టెలు, పచ్చని కూరగాయలు, కాకరకాయ కూర, గట్టి పెరుగు", s: "వాల్‌నట్స్, అవిసె గింజలు, కొబ్బరి నీళ్లు, బొప్పాయి ముక్కలు", d: "వెజిటబుల్ సూప్, 1 చపాతీ, పనీర్ ముక్కల సలాడ్" },
+                hi: { b: "मूंग दाल का चीला, पुदीने की चटनी के साथ इडली, दलिया", l: "सीमित चावल, मटीग्रेन रोटी, हरी सब्जियां, करेले की सब्जी, गाढ़ा दही", s: "अखरोट, अलसी के बीज, नारियल पानी, पपीता", d: "सब्जियों का सूप, 1 हल्की चपाती, पनीर सलाद" }
+            },
+            "45-64": {
+                en: { b: "Oats porridge, Barley malt, Soft idli with light sambar", l: "Jowar rotis, Ridge gourd curry, Light moong dal, Low-fat curd", s: "Warm cumin water, Puffed rice, Pomegranate seeds", d: "Bottle gourd khichdi, Mashed vegetable broth" },
+                te: { b: "ఓట్స్ జావ, బార్లీ మాల్ట్, సాంబార్‌తో మెత్తటి ఇడ్లీ", l: "జొన్న రొట్టెలు, బీరకాయ కూర, లేత పెసరపప్పు, వెన్న తీసిన మజ్జిగ/పెరుగు", s: "వెచ్చని జీలకర్ర నీరు, బొరుగులు, దానిమ్మ గింజలు", d: "సొరకాయ కిచిడీ, మెత్తటి వెజిటబుల్ సూప్" },
+                hi: { b: "ओट्स दलिया, जौ का माल्ट, सांभर के साथ नरम इडली", l: "ज्वार की रोटी, तोरई की सब्जी, मूंग दाल, कम फैट वाला दही", s: "गुनगुना जीरा पानी, मुरमुरे, अनार के दाने", d: "लौकी की खिचड़ी, सब्जियों का सूप" }
+            },
+            "65+": {
+                en: { b: "Mashed oatmeal with hot milk, Soft ragi malt, Ripe soft banana", l: "Soft white rice, Mashed yellow moong dal, Stewed soft vegetables", s: "Warm herbal water, Soft paneer cubes, Mashed papaya", d: "Mashed rice-milk mixture, Light vegetable warm broth" },
+                te: { b: "వేడి పాలలో మెత్తగా ఉడికించిన ఓట్స్, రాగి జావ, బాగా పండిన అరటిపండు", l: "మెత్తటి అన్నం, ముద్ద పెసరపప్పు, బాగా ఉడికించిన మెత్తని కూరగాయలు", s: "వెచ్చని వాము నీరు, మెత్తటి పనీర్ ముక్కలు, బొప్పాయి గుజ్జు", d: "మెత్తటి పాల అన్నం, తేలికపాటి కూరగాయల సూప్" },
+                hi: { b: "दूध के साथ मैश किया हुआ ओट्स, रागी माल्ट, पका हुआ नरम केला", l: "नरम चावल, घुटी हुई मूंग दाल, अच्छी तरह उबली हुई नरम सब्जियां", s: "गुनगुना अजवाइन का पानी, नरम पनीर, मैश किया हुआ पपीता", d: "नरम दूध-चावल, हल्का और गर्म सब्जियों का सूप" }
+            }
+        };
+
+        const junkFoodInfo = {
+            en: { title: "⚠️ CRITICAL HEALTH WARNING: STOP JUNK FOOD", intro: "Do not eat fast foods, fried items, bakery goods, and sugary sodas! Here are the harmful effects of regular junk food consumption:", causes: ["Causes rapid weight gain and obesity.", "Increases the risk of type-2 diabetes and high blood pressure.", "Leads to heart damage due to unhealthy fats and high salt.", "Destroys digestion, causing stomach bloating and low daily energy."] },
+            te: { title: "⚠️ ఆరోగ్య హెచ్చరిక: జంక్ ఫుడ్ తినడం ఆపండి", intro: "బేకరీ తిండ్లు, నూనెలో వేయించిన సమోసాలు, బర్గర్లు, మరియు కూల్‌డ్రింక్స్ అస్సలు తినవద్దు! జంక్ ఫుడ్ తినడం వల్ల కలిగే నష్టాలు ఇవే:", causes: ["శరీర బరువు విపరీతంగా పెరిగి ఊబకాయం వస్తుంది.", "చిన్న వయస్సులోనే డయాబెటిస్ (షుగర్ వ్యాధి) మరియు బీపీ వచ్చే అవకాశం పెరుగుతుంది.", "ఎక్కువ ఉప్పు మరియు చెడు కొవ్వుల వల్ల గుండె జబ్బులు వస్తాయి.", "జీర్ణక్రియ పాడైపోయి, కడుపు ఉబ్బరం మరియు నీరసం వస్తుంది."] },
+            hi: { title: "⚠️ स्वास्थ्य चेतावनी: जंक फूड खाना बंद करें", intro: "तली-भुनी चीजें, समोसे, बर्गर, पिज्जा और कोल्ड-ड्रिंक्स खाना बिल्कुल बंद करें! जंक फूड खाने के नुकसान निम्नलिखित हैं:", causes: ["तेजी से वजन बढ़ता है और मोटापा आता है।", "कम उम्र में ही डायबिटीज (शुगर) और हाई ब्लड प्रेशर का खतरा बढ़ जाता है।", "ज्यादा नमक और खराब फैट के कारण दिल की बीमारियां होती हैं।", "पाचन तंत्र खराब हो जाता है, जिससे पेट फूलना और कमजोरी महसूस होती है।"] }
+        };
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.innerText = "Processing...";
+            submitBtn.disabled = true;
+
+            const ageGroup = document.getElementById("ageGroup").value;
+            const workHours = document.getElementById("workHours").value;
+            const eatFruits = document.getElementById("eatFruits").value;
+            const healthIssue = document.getElementById("healthIssue").value;
+            const selectedLang = document.getElementById("languageSelect").value;
+            
+            const formData = {
+                ageGroup: ageGroup,
+                workHours: workHours,
+                eatFruits: eatFruits,
+                healthIssue: healthIssue
+            };
+
+            // LOGIC FOR CHOOSING CORRECT FOOD DATA
+            let food;
+            let displayTitle = "";
+            
+            const titles = {
+                en: { healthy: "Healthy Daily Food Items", medical: "Medical Dietary Recommendations" },
+                te: { healthy: "సిఫార్సు చేయబడిన రోజువారీ ఆహారం", medical: "వైద్య ఆరోగ్య ఆహార నియమాలు" },
+                hi: { healthy: "अनुशंसित दैनिक भोजन", medical: "चिकित्सीय आहार संबंधी सिफारिशें" }
+            };
+
+            if (healthIssue === "None") {
+                // User has no illnesses -> Give regular age-specific plan
+                food = healthyFoodDatabase[ageGroup][selectedLang];
+                displayTitle = `${titles[selectedLang].healthy} (${ageGroup})`;
+            } else {
+                // User has an illness -> Override and give targeted illness plan
+                food = healthConditionPlans[healthIssue][selectedLang];
+                displayTitle = `${titles[selectedLang].medical} - ${healthIssue} Plan`;
+            }
+
+            const mealLabels = {
+                en: ["Breakfast", "Lunch", "Snack", "Dinner"],
+                te: ["ఉదయపు ఆహారం", "మధ్యాహ్న భోజనం", "సాయంత్రం ఆహారం", "రాత్రి భోజనం"],
+                hi: ["सुबह का नाश्ता", "दोपहर का भोजन", "शाम का नाश्ता", "रात का भोजन"]
+            };
+
+            document.getElementById("tipsTitle").innerText = displayTitle;
+            document.getElementById("tipsContent").innerHTML = `
+                <div class="time-row"><span class="time-tag">🍳 ${mealLabels[selectedLang][0]}:</span> ${food.b}</div>
+                <div class="time-row"><span class="time-tag">🍛 ${mealLabels[selectedLang][1]}:</span> ${food.l}</div>
+                <div class="time-row"><span class="time-tag">🍎 ${mealLabels[selectedLang][2]}:</span> ${food.s}</div>
+                <div class="time-row"><span class="time-tag">🌙 ${mealLabels[selectedLang][3]}:</span> ${food.d}</div>
+            `;
+            
+            const junk = junkFoodInfo[selectedLang];
+            let bulletPoints = "";
+            junk.causes.forEach(cause => { bulletPoints += `<li>${cause}</li>`; });
+            
+            document.getElementById("junkFoodSection").innerHTML = `
+                <div class="junk-warning-box">
+                    <h5>${junk.title}</h5>
+                    <p style="margin-bottom: 8px; font-weight: 500;">${junk.intro}</p>
+                    <ul>${bulletPoints}</ul>
+                </div>
+            `;
+
+            const tipsBox = document.getElementById("healthTipsBox");
+            tipsBox.style.display = "block";
+
+            try {
+                if(BACKEND_URL !== "YOUR_GOOGLE_WEB_APP_URL_HERE") {
+                    await fetch(BACKEND_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(formData)
+                    });
+                }
+            } catch (error) {
+                console.error("Error saving data:", error);
+            } finally {
+                document.getElementById("nutritionSurvey").reset();
+                submitBtn.innerText = "Submit & View My Plan";
+                submitBtn.disabled = false;
+                tipsBox.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+
+</body>
+</html>
